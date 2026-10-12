@@ -23,7 +23,12 @@ export default function LoginPage() {
       if (error) return setError(error.message)
       navigate('/map')
     } else {
-      const { error } = await supabase.auth.signUp({ email, password })
+      // 確認メールのリンク先をアクセス元のURLに合わせる（Supabase側のSite URL設定だけに依存させない）
+      const { error } = await supabase.auth.signUp({
+        email,
+        password,
+        options: { emailRedirectTo: window.location.origin },
+      })
       if (error) return setError(error.message)
       setMessage('確認メールを送信しました。メールを確認してください。')
     }
