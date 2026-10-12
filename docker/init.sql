@@ -44,6 +44,7 @@ CREATE TABLE restaurants (
   lat DECIMAL(9,6),
   lng DECIMAL(9,6),
   genre VARCHAR(100),
+  photo_name TEXT,
   photo_url TEXT,
   cached_at TIMESTAMPTZ DEFAULT NOW()
 );

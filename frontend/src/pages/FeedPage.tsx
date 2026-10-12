@@ -18,6 +18,7 @@ import { ROLES, SITUATIONS, normalizeGenre, genreToRawValues } from '../constant
 import WannaGoRequestDialog from '../components/WannaGoRequestDialog'
 import ReviewEditDialog from '../components/ReviewEditDialog'
 import type { EditableReview } from '../components/ReviewEditDialog'
+import { resolveApiUrl } from '../utils/resolveApiUrl'
 
 type Review = {
   id: string
@@ -62,7 +63,7 @@ type WannaGoItem = {
 
 // 惹きの強い順に、最新レビューの写真 → 店舗写真（Google Places）で選ぶ
 function pickGroupPhoto(group: RestaurantGroup): string | null {
-  return group.reviews.flatMap((rv) => rv.photo_urls ?? [])[0] ?? group.photo_url ?? null
+  return group.reviews.flatMap((rv) => rv.photo_urls ?? [])[0] ?? resolveApiUrl(group.photo_url)
 }
 
 const RATING_LABEL: Record<Review['rating'], { text: string; color: 'success' | 'default' | 'error' }> = {
@@ -354,7 +355,7 @@ export default function FeedPage() {
                     {wg.photo_url && (
                       <Box
                         component="img"
-                        src={wg.photo_url}
+                        src={resolveApiUrl(wg.photo_url) ?? undefined}
                         alt=""
                         sx={{ width: 72, height: 72, borderRadius: 3, objectFit: 'cover', flexShrink: 0 }}
                       />

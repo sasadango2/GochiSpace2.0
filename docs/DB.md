@@ -79,7 +79,8 @@
 | `lat` | DECIMAL(9,6) | | マップ表示用 |
 | `lng` | DECIMAL(9,6) | | マップ表示用 |
 | `genre` | VARCHAR(100) | | Places の types から日本語ジャンルへ変換 |
-| `photo_url` | TEXT | | Google Places の photo（maxWidthPx=400） |
+| `photo_name` | TEXT | | Google Places の写真リソース名（`places/{placeId}/photos/{ref}`）。バックエンドの写真取得専用でクライアントには使わせない |
+| `photo_url` | TEXT | | 店舗写真のURL。バックエンドの写真エンドポイントへの相対パス（`/api/v1/restaurant-photos/{placeId}`）。**API キーを含めないこと** |
 | `cached_at` | TIMESTAMPTZ | DEFAULT NOW() | |
 
 ---

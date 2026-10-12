@@ -1,6 +1,6 @@
 # 実装ロードマップ / 引き継ぎ資料
 
-最終更新: 2026-08-27
+最終更新: 2026-10-12
 
 ## このドキュメントの位置づけ
 
@@ -97,6 +97,14 @@ Web Push でロック画面表示まで無料で実現可能と確認済み。**
 ## ダッシュボード側の残タスク（コードでは解決できない）
 
 コードは対応済みで、外部サービスの管理画面での操作だけが残っているもの。
+
+### Google API キーの露出対応（2026-10-12）
+店舗写真のURLに API キーが入ったままクライアントへ返していた（DBにも保存されていた）。
+コード側は写真をバックエンド経由で返す方式に修正済み。残りは以下：
+
+- Supabase SQL Editor で `docker/migrations/20261012_restaurant_photo_proxy.sql` を実行 → バックエンドをデプロイ → もう一度同じ SQL を実行
+- Google Cloud Console でキーを再発行し、Render の `GOCHI_SPACE_API_KEY` を差し替えたうえで旧キーを削除（露出済みのため必須）
+- 新しいキーに API 制限（Places API (New) のみ）・1日あたりのクォータ上限・予算アラートを設定
 
 ### メール認証URLのlocalhost問題
 コード側は対応済み（`signUp` に `emailRedirectTo: window.location.origin` を指定）。残りは Supabase 側：

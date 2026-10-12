@@ -41,6 +41,7 @@
 |---|---|---|
 | `GET` | `/restaurants/search?q=:keyword` | Google Places API（New）経由で検索・キャッシュ保存 |
 | `GET` | `/restaurants/:id` | 店舗詳細（DBキャッシュから返す） |
+| `GET` | `/restaurant-photos/:placeId` | 店舗写真。Google の画像URLへ 302 リダイレクト。**認証不要**（`<img>` から直接読むため）。DB登録済みの店舗のみ対象 |
 
 ### レビュー
 
@@ -128,7 +129,7 @@
     "lat": 35.681236,
     "lng": 139.767125,
     "genre": "ラーメン",
-    "photo_url": "https://places.googleapis.com/v1/places/.../media?maxWidthPx=400&key=..."
+    "photo_url": "/api/v1/restaurant-photos/ChIJN1t_tDeuEmsR..."
   }
 ]
 ```

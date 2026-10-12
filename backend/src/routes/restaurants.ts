@@ -37,6 +37,11 @@ function mapGenre(types: string[] | undefined): string | null {
   return null
 }
 
+// 写真はキーを持つバックエンド経由で返す（API キーをクライアントに渡さないため）
+function buildPhotoPath(placeId: string): string {
+  return `/api/v1/restaurant-photos/${encodeURIComponent(placeId)}`
+}
+
 restaurants.get('/search', async (c) => {
   const q = c.req.query('q')
   if (!q) return c.json({ error: { code: 'BAD_REQUEST', message: 'クエリが必要です' } }, 400)
@@ -64,19 +69,19 @@ restaurants.get('/search', async (c) => {
     lat: p.location.latitude,
     lng: p.location.longitude,
     genre: mapGenre(p.types),
-    photo_url: p.photos?.[0]
-      ? `https://places.googleapis.com/v1/${p.photos[0].name}/media?maxWidthPx=400&key=${apiKey}`
-      : null,
+    photo_name: p.photos?.[0]?.name ?? null,
+    photo_url: p.photos?.[0] ? buildPhotoPath(p.id) : null,
   }))
 
   await sql`
-    INSERT INTO restaurants ${sql(values, 'place_id', 'name', 'address', 'lat', 'lng', 'genre', 'photo_url')}
+    INSERT INTO restaurants ${sql(values, 'place_id', 'name', 'address', 'lat', 'lng', 'genre', 'photo_name', 'photo_url')}
     ON CONFLICT (place_id) DO UPDATE SET
       name = EXCLUDED.name,
       address = EXCLUDED.address,
       lat = EXCLUDED.lat,
       lng = EXCLUDED.lng,
       genre = EXCLUDED.genre,
+      photo_name = EXCLUDED.photo_name,
       photo_url = EXCLUDED.photo_url,
       cached_at = NOW()
   `
