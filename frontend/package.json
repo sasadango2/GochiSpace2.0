@@ -12,11 +12,13 @@
   "dependencies": {
     "@emotion/react": "^11.14.0",
     "@emotion/styled": "^11.14.1",
+    "@maplibre/maplibre-gl-leaflet": "0.1.4",
     "@mui/icons-material": "^9.1.1",
     "@mui/material": "^9.1.1",
     "@supabase/supabase-js": "^2.108.2",
     "browser-image-compression": "^2.0.2",
     "leaflet": "^1.9.4",
+    "maplibre-gl": "6.20.0",
     "react": "^19.2.6",
     "react-dom": "^19.2.6",
     "react-leaflet": "^5.0.0",

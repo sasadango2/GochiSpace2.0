@@ -39,7 +39,7 @@ GochiSpaceは、家族や友人、知人など互いに知り合い同士の関�
 | 領域 | 技術 |
 |---|---|
 | フロントエンド | React 19 / TypeScript / Vite / React Router v7 / MUI |
-| 地図 | Leaflet + OpenStreetMap |
+| 地図 | Leaflet + MapLibre GL（OpenFreeMap のベクター地図をパステル配色にカスタマイズ） |
 | 店舗検索 | Google Places API（New）Text Search |
 | バックエンド | Node.js / Hono / TypeScript（Docker） |
 | DB・認証 | Supabase（PostgreSQL / Supabase Auth） |

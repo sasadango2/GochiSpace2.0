@@ -29,7 +29,7 @@ Phase 1（ユーザー基盤の拡大）にあたり、収益化はまだ行っ�
 
 - ユーザー認証（Supabase Auth）／相互フォロー（申請→承認）
 - レビュー投稿（店舗検索・評価3段階・写真最大3枚・シチュエーション）
-- マップ表示（Leaflet + OpenStreetMap）／フィード
+- マップ表示（Leaflet + MapLibre GL + OpenFreeMap）／フィード
 - 行きたいリスト（`wanna_go`）と「誘う」機能（`wanna_go_requests`）
 - フォロワーのプロフィール透明化（`GET /users/:userId`）
 - 評価分布メーター・ジャンル別レビュー実績・シチュエーション分布・最終レビュー日

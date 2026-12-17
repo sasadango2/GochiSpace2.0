@@ -20,7 +20,7 @@
 - **React 19** + **TypeScript** + **Vite**
 - **React Router v7** - ルーティング
 - **Material-UI (MUI) v7** - UIコンポーネント
-- **Leaflet.js + OpenStreetMap** - 地図表示（完全無料）
+- **Leaflet.js + MapLibre GL + OpenFreeMap** - 地図表示（無料・APIキー不要。配色は `BaseMapLayer.tsx` でパステル調にカスタマイズ）
 - **Google Places API（New）** - 店舗検索（Text Search・無料枠内で運用）
 
 ### バックエンド（Docker で管理）

@@ -1,6 +1,7 @@
 import { useEffect, useState, useCallback, useMemo } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { MapContainer, TileLayer, Marker, Popup, useMap } from 'react-leaflet'
+import { MapContainer, Marker, Popup, useMap } from 'react-leaflet'
+import { BaseMapLayer } from '../components/BaseMapLayer'
 import {
   Box, Typography, Chip, Divider, Drawer, IconButton, Badge, Paper, Avatar,
   FormControl, InputLabel, Select, MenuItem, Switch, FormControlLabel,
@@ -453,10 +454,7 @@ export default function MapPage() {
 
       {/* マップ */}
       <MapContainer center={TOKYO} zoom={13} style={{ height: '100%', width: '100%' }}>
-        <TileLayer
-          attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>'
-          url="https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png"
-        />
+        <BaseMapLayer />
         {userLocation && <FlyToLocation position={userLocation} />}
         {userLocation && <Marker position={userLocation} icon={userLocationIcon} />}
 
