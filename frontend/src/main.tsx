@@ -3,6 +3,9 @@ import { createRoot } from 'react-dom/client'
 import { ThemeProvider, createTheme, CssBaseline } from '@mui/material'
 import './index.css'
 import App from './App.tsx'
+import { wakeBackend } from './utils/wakeBackend'
+
+wakeBackend()
 
 const BRAND = '#e8651a'
 const BRAND_DARK = '#c9530f'

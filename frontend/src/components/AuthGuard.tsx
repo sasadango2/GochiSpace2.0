@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { supabase } from '../supabase'
+import ServerWakingScreen from './ServerWakingScreen'
 
 const API_BASE = import.meta.env.VITE_API_BASE_URL as string
 
@@ -30,6 +31,6 @@ export default function AuthGuard({ children }: { children: React.ReactNode }) {
     })
   }, [navigate])
 
-  if (checking) return null
+  if (checking) return <ServerWakingScreen />
   return <>{children}</>
 }

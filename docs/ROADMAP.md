@@ -106,6 +106,13 @@ Web Push でロック画面表示まで無料で実現可能と確認済み。**
 - Google Cloud Console でキーを再発行し、Render の `GOCHI_SPACE_API_KEY` を差し替えたうえで旧キーを削除（露出済みのため必須）
 - 新しいキーに API 制限（Places API (New) のみ）・1日あたりのクォータ上限・予算アラートを設定
 
+### バックエンドのスリープ対策（2026-12-18）
+Render 無料枠は15分無アクセスでスリープし、復帰に30〜60秒かかる。コード側は `/health` が DB にも触れるよう変更し、
+フロントは起動時に `/health` を叩いて先に起こす＋待機中は「サーバーを起動しています」を表示するよう対応済み。残りは以下：
+
+- cron-job.org で `https://<Render の URL>/health` を10分間隔で叩くジョブを作成（Supabase の7日無操作 pause も同時に防げる）
+- 根本対応は Cloudflare Workers への移行（Hono はそのまま動く・スリープなし）。必要になったら検討
+
 ### メール認証URLのlocalhost問題
 コード側は対応済み（`signUp` に `emailRedirectTo: window.location.origin` を指定）。残りは Supabase 側：
 
